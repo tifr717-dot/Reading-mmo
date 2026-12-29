@@ -45,6 +45,18 @@ async function api(path,options={}){
  if(!response.ok)throw Error(data.error?.message||'Google Sheets request failed ('+response.status+')');
  return data;
 }
+const HQ_ID='185qh7BdJcojCFyBhOHw88oJ1AvotpN9Enpaw5iA49jw';
+let recLast=0;
+async function refreshRecommendations(){
+ if(!token||Date.now()>expiresAt)throw Error('Connect Google Sheets in Calendar → Reading Tools first.');
+ const url='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(HQ_ID)+'/values/'+encodeURIComponent("'Rec Archive'!A5:T1000");
+ const response=await fetch(url,{headers:{Authorization:'Bearer '+token}});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(data.error?.message||'Recommendation refresh failed.');
+ window.ReadingHubCatalog?.applyArchive(data.values||[]);
+ recLast=Date.now();
+}
+window.ReadingHubRefreshRecommendations=refreshRecommendations;
 async function sync(){
  if(busy||!token)return;
  busy=true;
@@ -54,7 +66,7 @@ async function sync(){
   await engine.sync({api,toSheetRow:sheetRow,identity,setStatus});
  }catch(error){
   setStatus('Google sync: '+(error.message||String(error))+' Your existing local data was not deleted.');
- }finally{busy=false;}
+ }finally{busy=false;if(Date.now()-recLast>300000)refreshRecommendations().catch(()=>{});}
 }
 
 function connect(){
@@ -273,6 +285,7 @@ function boot(){
  createMatcher(toolsPanel);
  container.appendChild(toolsPanel);
  window.addEventListener('reading-mmo-log-changed',()=>{if(token)sync();});
+ window.addEventListener('reading-mmo-tbr-changed',()=>{if(token)sync();});
  window.addEventListener('reading-mmo-library-changed',()=>{if(token)sync();});
  window.addEventListener('reading-mmo-book-finished',()=>{if(token)sync();});
  window.addEventListener('online',()=>{if(token)sync();});
