@@ -17,6 +17,7 @@
     readingMmoEditionChoicesV1:'object',
     readingMmoAdditionalBooksV1:'array',
     readingHubFeedbackV1:'object',
+    readingHubTbr2027V1:'object',
     readingJournalManualCoversV1:'object',
     readingJournalCoverCacheV3:'object',
     readingJournalCoverBatchV1:'object',
