@@ -13,7 +13,7 @@ const TABS={
 const MAP_TYPES={
  history:'readingHubReadingHistoryV1',dailyPages:'readingMmoPageEquivalentsByDayV1',
  editionPages:'readingMmoPageEditionOverridesV1',
- feedback:'readingHubFeedbackV1',coverURL:'readingJournalManualCoversV1'
+ feedback:'readingHubFeedbackV1',tbr2027:'readingHubTbr2027V1',coverURL:'readingJournalManualCoversV1'
 };
 const SHADOW_KEY='readingMmoGoogleSyncShadowV2';
 const $=id=>document.getElementById(id);
