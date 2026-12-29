@@ -1,11 +1,12 @@
-const CACHE='reading-journal-v51068';
+const CACHE='reading-journal-v51069';
 const CORE=[
   './manifest.webmanifest','./journal-icon-20261120-192.png','./journal-icon-20261120-512.png','./journal-icon-20261120-maskable-512.png',
   './reading-hub/','./reading-hub/index.html',
   './reading-hub/data.js','./reading-hub/library-data.js','./reading-hub/isbn-index.js',
   './reading-hub/reading-calendar-x4pro-v1.js','./reading-hub/cover-service.js',
   './reading-hub/cover-manager.js','./reading-hub/cover-manager.css',
-  './reading-hub/cover-rescue.js','./reading-hub/cover-rescue.css'
+  './reading-hub/cover-rescue.js','./reading-hub/cover-rescue.css',
+  './reading-hub/tbr-2027.js?v=1'
 ];
 
 self.addEventListener('install',e=>{
